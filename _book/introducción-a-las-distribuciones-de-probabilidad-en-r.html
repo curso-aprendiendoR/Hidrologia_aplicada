@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Capítulo 2 Introducción a las distribuciones de probabilidad en R | Hidrología Aplicada</title>
+<meta name="author" content="Paola Guerrero">
+<meta name="description" content="2.1 Objetivo de la práctica Comprender el uso básico de funciones de distribuciones de probabilidad en R como preparación para su aplicación en hidrología  2.2 Resultados de la práctica Generar,...">
+<meta name="generator" content="bookdown 0.44 with bs4_book()">
+<meta property="og:title" content="Capítulo 2 Introducción a las distribuciones de probabilidad en R | Hidrología Aplicada">
+<meta property="og:type" content="book">
+<meta property="og:description" content="2.1 Objetivo de la práctica Comprender el uso básico de funciones de distribuciones de probabilidad en R como preparación para su aplicación en hidrología  2.2 Resultados de la práctica Generar,...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Capítulo 2 Introducción a las distribuciones de probabilidad en R | Hidrología Aplicada">
+<meta name="twitter:description" content="2.1 Objetivo de la práctica Comprender el uso básico de funciones de distribuciones de probabilidad en R como preparación para su aplicación en hidrología  2.2 Resultados de la práctica Generar,...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Sen-0.4.9/font.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM%20Mono&amp;display=swap" rel="stylesheet">
+<link href="libs/Bitter-0.4.9/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.8.0/transition.js"></script><script src="libs/bs3compat-0.8.0/tabs.js"></script><script src="libs/bs3compat-0.8.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Hidrología Aplicada</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Introducción</a></li>
+<li class="book-part">INTRODUCCIÓN AL CURSO</li>
+<li><a class="" href="manejo-de-datos-hidrometeorol%C3%B3gicos.html"><span class="header-section-number">1</span> Manejo de Datos Hidrometeorológicos</a></li>
+<li class="book-part">DISTRIBUCIÓN DE PROBABILIDADES</li>
+<li><a class="active" href="introducci%C3%B3n-a-las-distribuciones-de-probabilidad-en-r.html"><span class="header-section-number">2</span> Introducción a las distribuciones de probabilidad en R</a></li>
+<li><a class="" href="ajuste-de-distribuciones-y-pruebas-de-bondad.html"><span class="header-section-number">3</span> Ajuste de distribuciones y pruebas de Bondad</a></li>
+<li class="book-part">LLUVIAS INTENSAS</li>
+<li><a class="" href="curvas-de-intensidad-duraci%C3%B3n-y-frecuencia.html"><span class="header-section-number">4</span> Curvas de Intensidad, Duración y Frecuencia</a></li>
+<li class="book-part">GRÁFICOS</li>
+<li><a class="" href="graficar-datos-espaciales-shp-en-r.html"><span class="header-section-number">5</span> Graficar datos espaciales (SHP) en R</a></li>
+<li><a class="" href="sharing-your-book.html"><span class="header-section-number">6</span> Sharing your book</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/curso-aprendiendoR/curso-R.git">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="introducción-a-las-distribuciones-de-probabilidad-en-r" class="section level1" number="2">
+<h1>
+<span class="header-section-number">Capítulo 2</span> Introducción a las distribuciones de probabilidad en R<a class="anchor" aria-label="anchor" href="#introducci%C3%B3n-a-las-distribuciones-de-probabilidad-en-r"><i class="fas fa-link"></i></a>
+</h1>
+<div id="objetivo-de-la-práctica-1" class="section level2" number="2.1">
+<h2>
+<span class="header-section-number">2.1</span> Objetivo de la práctica<a class="anchor" aria-label="anchor" href="#objetivo-de-la-pr%C3%A1ctica-1"><i class="fas fa-link"></i></a>
+</h2>
+<p>Comprender el uso básico de funciones de distribuciones de probabilidad en R como preparación para su aplicación en hidrología</p>
+</div>
+<div id="resultados-de-la-práctica-1" class="section level2" number="2.2">
+<h2>
+<span class="header-section-number">2.2</span> Resultados de la práctica<a class="anchor" aria-label="anchor" href="#resultados-de-la-pr%C3%A1ctica-1"><i class="fas fa-link"></i></a>
+</h2>
+<p>Generar, visualizar e interpretar datos siguiendo una distribución de probabilidad en R, calculando densidades, probabilidades acumuladas y cuantiles, y relacionando estos resultados con la ocurrencia de eventos hidrológicos</p>
+</div>
+<div id="que-datos-usaremos-en-la-clase-1" class="section level2" number="2.3">
+<h2>
+<span class="header-section-number">2.3</span> ¿Que datos usaremos en la clase?<a class="anchor" aria-label="anchor" href="#que-datos-usaremos-en-la-clase-1"><i class="fas fa-link"></i></a>
+</h2>
+<p>Para esta práctica se utilizarán los registros de precipitaciones máximas de la estación M0003–Izobamba (Código P16) como referencia. <strong>No trabajaremos directamente con los datos reales</strong>, sino que generaremos datos aleatorios que sigan una distribución específica. Estos datos simulados se caracterizarán usando las estadísticas de la serie real de la estación.</p>
+</div>
+<div id="instalación-de-las-librerías-necesarias-1" class="section level2" number="2.4">
+<h2>
+<span class="header-section-number">2.4</span> Instalación de las librerías necesarias<a class="anchor" aria-label="anchor" href="#instalaci%C3%B3n-de-las-librer%C3%ADas-necesarias-1"><i class="fas fa-link"></i></a>
+</h2>
+<p>Para este clase necesitaremos <strong>2</strong> librerías que si aún no las has usado es importante que las instales previamente.</p>
+<ul>
+<li>librería <code>readxl</code>: Lectura de datos tipo xlsx</li>
+<li>librería <code>texmex</code>: Ajuste de distribuciones de probabilidad</li>
+</ul>
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://readxl.tidyverse.org">"readxl"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/harrysouthworth/texmex">"texmex"</a></span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="empecemos-1" class="section level2" number="2.5">
+<h2>
+<span class="header-section-number">2.5</span> Empecemos<a class="anchor" aria-label="anchor" href="#empecemos-1"><i class="fas fa-link"></i></a>
+</h2>
+<p>Como primer paso generaremos datos aleatorios que cumplan con una distribución; en esta clase utilizaremos la distribución de gumbel (distribución generalizada de valores extremos); para generar estos datos la función <code>rnombre_de_la_función</code>requiere de 3 atributos: el primero es la cantidad de números que se quiere generar; el segundo y el tercero tiene gran relevancia ya que corresponden a la caracterización estadística (Tendencia central: Media y Dispersión: Desviación estandar)</p>
+<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># 10 datos aleatorios con media de 5 y varianza de 2</span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/texmex/man/dgumbel.html">rgumbel</a></span><span class="op">(</span><span class="fl">10</span>,mu<span class="op">=</span><span class="fl">5</span>,sigma <span class="op">=</span><span class="fl">2</span><span class="op">)</span> </span>
+<span><span class="co">#&gt;  [1]  8.851165  5.070486  3.612461  3.665287  5.025124</span></span>
+<span><span class="co">#&gt;  [6] 10.670356  7.486160  7.592780  2.115825  6.273007</span></span></code></pre></div>
+<p>Ahora generemos 1000 valores aleatorios que <strong>cumplan con una distribución de gumbel</strong> y estén caracterizados con la estadística de los datos de precipitaciones máximas de la estación Izobamba</p>
+<p>Primero debemos cargar el archivo de datos</p>
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">#Carguemos y almacenemos el archivo</span></span>
+<span></span>
+<span><span class="va">max_preci</span><span class="op">&lt;-</span><span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span><span class="st">"./Documentos/Precipitacion_maxima_IZOBAMBA.xlsx"</span>,</span>
+<span>                      skip <span class="op">=</span> <span class="fl">1</span> <span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">max_preci</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 10</span></span>
+<span><span class="co">#&gt;    Year    d5   d10   d15   d20   d30   d60  d120  d360</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1  1962   9    14.8  12.8  13.5  14.1  16.8  20.4  27  </span></span>
+<span><span class="co">#&gt; 2  1963   9.2  10.5  12.3  14.3  17.5  23.6  25.6  28.8</span></span>
+<span><span class="co">#&gt; 3  1964   9.5  12.2  14.7  15.6  20.1  24.3  33.2  37.8</span></span>
+<span><span class="co">#&gt; 4  1965   8.8  13    16.2  17    20.4  35    39.4  44.4</span></span>
+<span><span class="co">#&gt; 5  1966   9    11.1  12.9  15    18.5  19.3  22.2  25.8</span></span>
+<span><span class="co">#&gt; 6  1967   6.5   7.2   8.5  10    14    20.8  24.8  28.2</span></span>
+<span><span class="co">#&gt; # ℹ 1 more variable: d1440 &lt;dbl&gt;</span></span></code></pre></div>
+<p>Una vez cargada la información con la que caraterizaremos los datos aleatorios, realicemos un proceso muy similar al anterior, sin embargo en el segundo atributo utilizaremos la función <code><a href="https://rdrr.io/r/base/mean.html">mean()</a></code>aplicada a la serie de precipitación máxima con duración de 1440 min para obtener la media de esa columna y en el tercer atributo la función <code><a href="https://rdrr.io/r/stats/sd.html">sd()</a></code> aplicada a la serie de precipitación máxima con duración de 1440 min para obtener la desviación estandar para obtener la media de esa columna.</p>
+<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">a</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/pkg/texmex/man/dgumbel.html">rgumbel</a></span><span class="op">(</span><span class="fl">1000</span>,mu<span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">max_preci</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span>, sigma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">max_preci</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co"># Realicemos un histograma de estos valores</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html">hist</a></span><span class="op">(</span><span class="va">a</span><span class="op">)</span> </span></code></pre></div>
+<div class="inline-figure"><img src="02-distribuciones_files/figure-html/unnamed-chunk-4-1.png" width="672"></div>
+<p>¿Que representa un histograma? Representa <strong>un gráfico de frecuencias</strong>
+Ahora hablemos de probabilidad y grafiquemos un histograma en donde le indiquemos a <code>R</code> que no queremos frecuencia.</p>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html">hist</a></span><span class="op">(</span><span class="va">a</span>, freq <span class="op">=</span> <span class="cn">F</span> <span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="02-distribuciones_files/figure-html/unnamed-chunk-5-1.png" width="672"></div>
+<p>¿Qué representa este gráfico? Representa <strong>una funcion de densidad o probabilidad f(x)</strong></p>
+<p>Entonces ahora hablemos de como generar funciones de Densidad o probabilidad f(x) con la ayuda de <code>R</code>. Para obtener un función de densidad utilizaremos <code>dnombre_de_la_función</code> y declararemos tres componentes, el primero el valor para el que quiero obtener la densidad o probabilidad y el segundo y tercer componente será la caracterización estadística de la que ya hemos hablado</p>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/texmex/man/dgumbel.html">dgumbel</a></span><span class="op">(</span><span class="fl">80</span>, mu<span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">max_preci</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span>, sigma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">max_preci</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0.003101546</span></span></code></pre></div>
+<p>Grafiquemos para tener una mejor pespectiva de lo que estamos realizando. Estamos generando un gráfico simple de puntos en donde las coordenadas de las x son los datos aleatorios que cumplen con la distribución y las coordenadas de las y son la densidad o probabilidad de cada uno de los datos</p>
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html">hist</a></span><span class="op">(</span><span class="va">a</span>, freq <span class="op">=</span> <span class="cn">F</span> <span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html">points</a></span><span class="op">(</span><span class="va">a</span>, <span class="fu"><a href="https://rdrr.io/pkg/texmex/man/dgumbel.html">dgumbel</a></span><span class="op">(</span><span class="va">a</span>,<span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">max_preci</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span>, sigma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">max_preci</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="02-distribuciones_files/figure-html/unnamed-chunk-7-1.png" width="672"></div>
+<p>Ahora respondamos a la pregunta: ¿Cual es la probabilidad de ocurrencia P(x&gt;valor)? para llegar a la solución es necesario hablar de Funcion de distribución F(x). Para obtener un función de densidad utilizaremos <code>pnombre_de_la_función</code> en donde debemos dejar claro tres cosas, la primera es el valor del que se quiere encontrar la probabilidad de ocurrencian y el segundo y tercer componente será la caracterización estadística.</p>
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/texmex/man/dgumbel.html">pgumbel</a></span><span class="op">(</span><span class="fl">60</span>, mu<span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">max_preci</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span>, sigma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">max_preci</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 0.8114525</span></span></code></pre></div>
+<p>Por el momento hemos analizado:Valor - Probabilidad: Evalúa la probabilidad de que se presente un valor</p>
+<ul>
+<li>Dato: Valor –&gt; Resultado: Probabilidad</li>
+</ul>
+<p>Grafiquemos para tener una mejor pespectiva de lo que estamos realizando. Estamos generando un gráfico simple de puntos en donde las coordenadas de las x son los datos aleatorios que cumplen con la distribución y las coordenadas de las y son la probabilidad de ocurrencian de cada uno de los datos. Es decir estamos generando un gráfico de <strong>densidad o probabilidad acumulada</strong></p>
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">a</span>, <span class="fu"><a href="https://rdrr.io/pkg/texmex/man/dgumbel.html">pgumbel</a></span><span class="op">(</span><span class="va">a</span>,<span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">max_preci</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span>, sigma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">max_preci</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>     ylab<span class="op">=</span><span class="st">""</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="02-distribuciones_files/figure-html/unnamed-chunk-9-1.png" width="672"></div>
+<p>Finalmente analicemos:
+Probabilidad - Valor: Que valor está encadenado a una probabilidad</p>
+<ul>
+<li>Dato: Probabilidad –&gt; Resultado: Valor</li>
+</ul>
+<p>Pidamosle a <code>R</code> que nos entregue el cuantil que acumula la probabilidad a través de <code>qnombre_de_la_función</code> en donde debemos indicarle la probabilidad acumulada de la que queremos conocer el cuantil y la caracterización estadística.</p>
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/texmex/man/dgumbel.html">qgumbel</a></span><span class="op">(</span><span class="fl">0.8</span>, mu<span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">max_preci</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span>, sigma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">max_preci</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 59.23381</span></span></code></pre></div>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="manejo-de-datos-hidrometeorol%C3%B3gicos.html"><span class="header-section-number">1</span> Manejo de Datos Hidrometeorológicos</a></div>
+<div class="next"><a href="ajuste-de-distribuciones-y-pruebas-de-bondad.html"><span class="header-section-number">3</span> Ajuste de distribuciones y pruebas de Bondad</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#introducci%C3%B3n-a-las-distribuciones-de-probabilidad-en-r"><span class="header-section-number">2</span> Introducción a las distribuciones de probabilidad en R</a></li>
+<li><a class="nav-link" href="#objetivo-de-la-pr%C3%A1ctica-1"><span class="header-section-number">2.1</span> Objetivo de la práctica</a></li>
+<li><a class="nav-link" href="#resultados-de-la-pr%C3%A1ctica-1"><span class="header-section-number">2.2</span> Resultados de la práctica</a></li>
+<li><a class="nav-link" href="#que-datos-usaremos-en-la-clase-1"><span class="header-section-number">2.3</span> ¿Que datos usaremos en la clase?</a></li>
+<li><a class="nav-link" href="#instalaci%C3%B3n-de-las-librer%C3%ADas-necesarias-1"><span class="header-section-number">2.4</span> Instalación de las librerías necesarias</a></li>
+<li><a class="nav-link" href="#empecemos-1"><span class="header-section-number">2.5</span> Empecemos</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/curso-aprendiendoR/curso-R.git/blob/master/02-distribuciones.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/curso-aprendiendoR/curso-R.git/edit/master/02-distribuciones.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Hidrología Aplicada</strong>" was written by Paola Guerrero. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

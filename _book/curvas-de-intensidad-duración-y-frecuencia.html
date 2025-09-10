@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Capítulo 4 Curvas de Intensidad, Duración y Frecuencia | Hidrología Aplicada</title>
+<meta name="author" content="Paola Guerrero">
+<meta name="description" content="4.1 Objetivo de la práctica Comprender la relación entre intensidad, duración y frecuencia de las precipitaciones, e identificar los datos necesarios y el procedimiento para construir curvas IDF ...">
+<meta name="generator" content="bookdown 0.44 with bs4_book()">
+<meta property="og:title" content="Capítulo 4 Curvas de Intensidad, Duración y Frecuencia | Hidrología Aplicada">
+<meta property="og:type" content="book">
+<meta property="og:description" content="4.1 Objetivo de la práctica Comprender la relación entre intensidad, duración y frecuencia de las precipitaciones, e identificar los datos necesarios y el procedimiento para construir curvas IDF ...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Capítulo 4 Curvas de Intensidad, Duración y Frecuencia | Hidrología Aplicada">
+<meta name="twitter:description" content="4.1 Objetivo de la práctica Comprender la relación entre intensidad, duración y frecuencia de las precipitaciones, e identificar los datos necesarios y el procedimiento para construir curvas IDF ...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Sen-0.4.9/font.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM%20Mono&amp;display=swap" rel="stylesheet">
+<link href="libs/Bitter-0.4.9/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.8.0/transition.js"></script><script src="libs/bs3compat-0.8.0/tabs.js"></script><script src="libs/bs3compat-0.8.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Hidrología Aplicada</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Introducción</a></li>
+<li class="book-part">INTRODUCCIÓN AL CURSO</li>
+<li><a class="" href="manejo-de-datos-hidrometeorol%C3%B3gicos.html"><span class="header-section-number">1</span> Manejo de Datos Hidrometeorológicos</a></li>
+<li class="book-part">DISTRIBUCIÓN DE PROBABILIDADES</li>
+<li><a class="" href="introducci%C3%B3n-a-las-distribuciones-de-probabilidad-en-r.html"><span class="header-section-number">2</span> Introducción a las distribuciones de probabilidad en R</a></li>
+<li><a class="" href="ajuste-de-distribuciones-y-pruebas-de-bondad.html"><span class="header-section-number">3</span> Ajuste de distribuciones y pruebas de Bondad</a></li>
+<li class="book-part">LLUVIAS INTENSAS</li>
+<li><a class="active" href="curvas-de-intensidad-duraci%C3%B3n-y-frecuencia.html"><span class="header-section-number">4</span> Curvas de Intensidad, Duración y Frecuencia</a></li>
+<li class="book-part">GRÁFICOS</li>
+<li><a class="" href="graficar-datos-espaciales-shp-en-r.html"><span class="header-section-number">5</span> Graficar datos espaciales (SHP) en R</a></li>
+<li><a class="" href="sharing-your-book.html"><span class="header-section-number">6</span> Sharing your book</a></li>
+<li><a class="" href="references.html">References</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/curso-aprendiendoR/curso-R.git">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="curvas-de-intensidad-duración-y-frecuencia" class="section level1" number="4">
+<h1>
+<span class="header-section-number">Capítulo 4</span> Curvas de Intensidad, Duración y Frecuencia<a class="anchor" aria-label="anchor" href="#curvas-de-intensidad-duraci%C3%B3n-y-frecuencia"><i class="fas fa-link"></i></a>
+</h1>
+<div id="objetivo-de-la-práctica-3" class="section level2" number="4.1">
+<h2>
+<span class="header-section-number">4.1</span> Objetivo de la práctica<a class="anchor" aria-label="anchor" href="#objetivo-de-la-pr%C3%A1ctica-3"><i class="fas fa-link"></i></a>
+</h2>
+<p>Comprender la relación entre intensidad, duración y frecuencia de las precipitaciones, e identificar los datos necesarios y el procedimiento para construir curvas IDF</p>
+</div>
+<div id="resultados-de-la-práctica-3" class="section level2" number="4.2">
+<h2>
+<span class="header-section-number">4.2</span> Resultados de la práctica<a class="anchor" aria-label="anchor" href="#resultados-de-la-pr%C3%A1ctica-3"><i class="fas fa-link"></i></a>
+</h2>
+<p>Reconocer los tipos de datos hidrológicos necesarios y cómo se organizan para la construcción de curvas IDF, comprendiendo conceptualmente cómo la intensidad, duración y frecuencia se relacionan</p>
+</div>
+<div id="instalación-de-las-librerías-necesarias-3" class="section level2" number="4.3">
+<h2>
+<span class="header-section-number">4.3</span> Instalación de las librerías necesarias<a class="anchor" aria-label="anchor" href="#instalaci%C3%B3n-de-las-librer%C3%ADas-necesarias-3"><i class="fas fa-link"></i></a>
+</h2>
+<p>Para este clase necesitaremos <strong>4</strong> librerías que si aún no las has usado es importante que las instales previamente.</p>
+<ul>
+<li>librería <code>readxl</code>: Lectura de datos tipo xlsx</li>
+<li>librería <code>texmex</code>: Ajuste de distribuciones de probabilidad</li>
+<li>librería <code>fitdistrplus</code>: Ajuste de distribuciones, evaluación y diagnóstico de ajustes</li>
+<li>librería <code>ggplot2</code>: Producción de gráficos</li>
+<li>librería <code>reshape2</code>: Nos permitirá usar la función melt</li>
+</ul>
+<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://readxl.tidyverse.org">"readxl"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/harrysouthworth/texmex">"texmex"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://lbbe.univ-lyon1.fr/fr/fitdistrplus">"fitdistrplus"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/hadley/reshape">"reshape2"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://ggplot2.tidyverse.org">"ggplot2"</a></span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="que-datos-usaremos-en-la-clase-3" class="section level2" number="4.4">
+<h2>
+<span class="header-section-number">4.4</span> ¿Que datos usaremos en la clase?<a class="anchor" aria-label="anchor" href="#que-datos-usaremos-en-la-clase-3"><i class="fas fa-link"></i></a>
+</h2>
+<p>Para esta práctica se utilizarán registros de precipitaciones máximas, de la estación M0003–Izobamba (Código P16). Sí, son los mismos datos que ocupamos la clase pasada, sin embargo hoy trabajaremos con todas las duraciones.</p>
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">#Carguemos y almacenemos el archivo</span></span>
+<span></span>
+<span><span class="va">max_preci</span><span class="op">&lt;-</span><span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span><span class="st">"./Documentos/Precipitacion_maxima_IZOBAMBA.xlsx"</span>,</span>
+<span>                      skip <span class="op">=</span> <span class="fl">1</span> <span class="op">)</span></span>
+<span></span>
+<span><span class="co">#Eliminemos la columa que indica el año</span></span>
+<span><span class="co"># La construcción de curvas IDF no depende </span></span>
+<span><span class="co">#de la cronología de los datos</span></span>
+<span></span>
+<span><span class="va">max_preci</span><span class="op">&lt;-</span> <span class="va">max_preci</span><span class="op">[</span>,<span class="op">-</span><span class="fl">1</span><span class="op">]</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">max_preci</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 9</span></span>
+<span><span class="co">#&gt;      d5   d10   d15   d20   d30   d60  d120  d360 d1440</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1   9    14.8  12.8  13.5  14.1  16.8  20.4  27    33.6</span></span>
+<span><span class="co">#&gt; 2   9.2  10.5  12.3  14.3  17.5  23.6  25.6  28.8  36  </span></span>
+<span><span class="co">#&gt; 3   9.5  12.2  14.7  15.6  20.1  24.3  33.2  37.8  36  </span></span>
+<span><span class="co">#&gt; 4   8.8  13    16.2  17    20.4  35    39.4  44.4  38.4</span></span>
+<span><span class="co">#&gt; 5   9    11.1  12.9  15    18.5  19.3  22.2  25.8  28.8</span></span>
+<span><span class="co">#&gt; 6   6.5   7.2   8.5  10    14    20.8  24.8  28.2  36</span></span></code></pre></div>
+</div>
+<div id="empecemos-3" class="section level2" number="4.5">
+<h2>
+<span class="header-section-number">4.5</span> Empecemos<a class="anchor" aria-label="anchor" href="#empecemos-3"><i class="fas fa-link"></i></a>
+</h2>
+<p>Las curvas IDF relacionan la intensidad, la duración y la frecuencia de las precipitaciones. En los datos que tenemos, se observa que la duración está explícitamente registrada y la intensidad puede obtenerse implícitamente, sin embargo, aún no se ha asociado la información disponible con la frecuencia correspondiente</p>
+<p>Mira este ejemplo de curvas IDF e identifica con que se relaciona la frecuencia.</p>
+<div class="figure" style="text-align: center">
+<img src="imagen/ejemplo_idf.png" alt="Ejemplo de Curva IDF" width="75%"><p class="caption">
+(#fig:Curva IDF)Ejemplo de Curva IDF
+</p>
+</div>
+<p>La frecuencia de una precipitación se relaciona directamente con su periodo de retorno, que indica el intervalo de tiempo promedio esperado entre eventos de igual o mayor magnitud.</p>
+<p>Los datos disponibles ya están vinculados a un periodo de retorno, como se analizó en la clase anterior. Sin embargo, para la construcción de las curvas IDF nos centraremos en periodos de retorno seleccionados previamente y, a partir de estos y de la probabilidad asociada a cada periodo, estimaremos las precipitaciones correspondiente.</p>
+<p>¿Te suena familiar lo que haremos? Sí, es aplicar lo que aprendimos la clase pasada. Sin embargo hoy aprenderemos a realizar este proceso más eficiente ya que trabajaremos con muchos datos.</p>
+<p>Vamos a trabajar con <strong>funciones</strong> recuerda: una función es un conjunto de instrucciones, de esta forma, es posible escribir un bloque de código y ejecutarlo para distintos datos.</p>
+<p>Para crear una función se usa la palabra <code>function</code> y se debe tener dos componentes muy importantes:
+1. Los parámetros: los parámetros son los “datos” de entrada que empleará la función y lo pongo entre comillas por que a estos parámetros aun no se les ha asignado datos, son solo nombres que posteriormente ocuparán la información que queramos operar.
+2.Después viene el código de la función entre {}</p>
+<p>A la función le pediremos que ajuste los datos a dos distribuciones distintas y que, además, evalúe la bondad de ajuste para cada una de ellas.</p>
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ajuste</span><span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">col</span><span class="op">)</span><span class="op">{</span></span>
+<span>  <span class="va">G</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/fitdistrplus/man/fitdist.html">fitdist</a></span><span class="op">(</span><span class="va">col</span>, <span class="st">"gumbel"</span>, </span>
+<span>               start<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>mu<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">col</span><span class="op">)</span>, sigma<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">col</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="va">ln</span><span class="op">&lt;-</span><span class="fu"><a href="https://rdrr.io/pkg/fitdistrplus/man/fitdist.html">fitdist</a></span><span class="op">(</span><span class="va">col</span>, <span class="st">"lnorm"</span><span class="op">)</span></span>
+<span>  <span class="va">legend</span><span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Gumbel"</span>,<span class="st">"Lognormal"</span><span class="op">)</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/fitdistrplus/man/gofstat.html">gofstat</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span><span class="va">G</span>,<span class="va">ln</span><span class="op">)</span>,fitnames <span class="op">=</span> <span class="va">legend</span><span class="op">)</span></span>
+<span><span class="op">}</span></span></code></pre></div>
+<p>Ahora aplicaremos la función a cada una de las duraciones utilizando <code><a href="https://rdrr.io/r/base/apply.html">apply()</a></code>, lo que permite recorrer el data frame y devolver un vector con el resultado de F(x) para cada elemento. <code>apply</code> nos pedirá tres variables, la primera es el data frame a evaluar, la segunda es la opción de recorrer fila por fila o columna por columna (en nuestro caso columna por columna, es decir opción <strong>2</strong>) y finalmente la función a ejecutarse.</p>
+<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">max_preci</span>,<span class="fl">2</span>,<span class="va">ajuste</span><span class="op">)</span> </span>
+<span><span class="co">#&gt; $d5</span></span>
+<span><span class="co">#&gt; Goodness-of-fit statistics</span></span>
+<span><span class="co">#&gt;                                 Gumbel Lognormal</span></span>
+<span><span class="co">#&gt; Kolmogorov-Smirnov statistic 0.1710791 0.1848619</span></span>
+<span><span class="co">#&gt; Cramer-von Mises statistic   0.3257778 0.3764148</span></span>
+<span><span class="co">#&gt; Anderson-Darling statistic   1.9390891 2.2167588</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Goodness-of-fit criteria</span></span>
+<span><span class="co">#&gt;                                  Gumbel Lognormal</span></span>
+<span><span class="co">#&gt; Akaike's Information Criterion 218.0438  218.1712</span></span>
+<span><span class="co">#&gt; Bayesian Information Criterion 221.6571  221.7846</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $d10</span></span>
+<span><span class="co">#&gt; Goodness-of-fit statistics</span></span>
+<span><span class="co">#&gt;                                 Gumbel  Lognormal</span></span>
+<span><span class="co">#&gt; Kolmogorov-Smirnov statistic 0.1035842 0.09805726</span></span>
+<span><span class="co">#&gt; Cramer-von Mises statistic   0.0484098 0.03950789</span></span>
+<span><span class="co">#&gt; Anderson-Darling statistic   0.3004972 0.25313539</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Goodness-of-fit criteria</span></span>
+<span><span class="co">#&gt;                                  Gumbel Lognormal</span></span>
+<span><span class="co">#&gt; Akaike's Information Criterion 234.2554  233.6519</span></span>
+<span><span class="co">#&gt; Bayesian Information Criterion 237.8687  237.2652</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $d15</span></span>
+<span><span class="co">#&gt; Goodness-of-fit statistics</span></span>
+<span><span class="co">#&gt;                                  Gumbel  Lognormal</span></span>
+<span><span class="co">#&gt; Kolmogorov-Smirnov statistic 0.09246889 0.09512869</span></span>
+<span><span class="co">#&gt; Cramer-von Mises statistic   0.07607875 0.06734267</span></span>
+<span><span class="co">#&gt; Anderson-Darling statistic   0.46705371 0.40276195</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Goodness-of-fit criteria</span></span>
+<span><span class="co">#&gt;                                  Gumbel Lognormal</span></span>
+<span><span class="co">#&gt; Akaike's Information Criterion 253.4643  252.1882</span></span>
+<span><span class="co">#&gt; Bayesian Information Criterion 257.0776  255.8015</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $d20</span></span>
+<span><span class="co">#&gt; Goodness-of-fit statistics</span></span>
+<span><span class="co">#&gt;                                  Gumbel  Lognormal</span></span>
+<span><span class="co">#&gt; Kolmogorov-Smirnov statistic 0.09245389 0.08438802</span></span>
+<span><span class="co">#&gt; Cramer-von Mises statistic   0.07231011 0.05983944</span></span>
+<span><span class="co">#&gt; Anderson-Darling statistic   0.49958109 0.42013731</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Goodness-of-fit criteria</span></span>
+<span><span class="co">#&gt;                                  Gumbel Lognormal</span></span>
+<span><span class="co">#&gt; Akaike's Information Criterion 268.0695  266.6163</span></span>
+<span><span class="co">#&gt; Bayesian Information Criterion 271.6828  270.2296</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $d30</span></span>
+<span><span class="co">#&gt; Goodness-of-fit statistics</span></span>
+<span><span class="co">#&gt;                                 Gumbel Lognormal</span></span>
+<span><span class="co">#&gt; Kolmogorov-Smirnov statistic 0.1288841 0.1220199</span></span>
+<span><span class="co">#&gt; Cramer-von Mises statistic   0.1432684 0.1149902</span></span>
+<span><span class="co">#&gt; Anderson-Darling statistic   0.7609195 0.6058631</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Goodness-of-fit criteria</span></span>
+<span><span class="co">#&gt;                                  Gumbel Lognormal</span></span>
+<span><span class="co">#&gt; Akaike's Information Criterion 277.1214  275.1273</span></span>
+<span><span class="co">#&gt; Bayesian Information Criterion 280.7347  278.7406</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $d60</span></span>
+<span><span class="co">#&gt; Goodness-of-fit statistics</span></span>
+<span><span class="co">#&gt;                                  Gumbel  Lognormal</span></span>
+<span><span class="co">#&gt; Kolmogorov-Smirnov statistic 0.07708190 0.06375480</span></span>
+<span><span class="co">#&gt; Cramer-von Mises statistic   0.04882545 0.03866144</span></span>
+<span><span class="co">#&gt; Anderson-Darling statistic   0.34126020 0.27968867</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Goodness-of-fit criteria</span></span>
+<span><span class="co">#&gt;                                  Gumbel Lognormal</span></span>
+<span><span class="co">#&gt; Akaike's Information Criterion 303.9785  303.1487</span></span>
+<span><span class="co">#&gt; Bayesian Information Criterion 307.5919  306.7620</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $d120</span></span>
+<span><span class="co">#&gt; Goodness-of-fit statistics</span></span>
+<span><span class="co">#&gt;                                  Gumbel  Lognormal</span></span>
+<span><span class="co">#&gt; Kolmogorov-Smirnov statistic 0.06918579 0.08075970</span></span>
+<span><span class="co">#&gt; Cramer-von Mises statistic   0.03542140 0.03334073</span></span>
+<span><span class="co">#&gt; Anderson-Darling statistic   0.25909911 0.22316386</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Goodness-of-fit criteria</span></span>
+<span><span class="co">#&gt;                                  Gumbel Lognormal</span></span>
+<span><span class="co">#&gt; Akaike's Information Criterion 316.3288  315.7086</span></span>
+<span><span class="co">#&gt; Bayesian Information Criterion 319.9422  319.3220</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $d360</span></span>
+<span><span class="co">#&gt; Goodness-of-fit statistics</span></span>
+<span><span class="co">#&gt;                                  Gumbel Lognormal</span></span>
+<span><span class="co">#&gt; Kolmogorov-Smirnov statistic 0.10094601 0.1280951</span></span>
+<span><span class="co">#&gt; Cramer-von Mises statistic   0.07279252 0.1283005</span></span>
+<span><span class="co">#&gt; Anderson-Darling statistic   0.47943579 0.7724985</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Goodness-of-fit criteria</span></span>
+<span><span class="co">#&gt;                                  Gumbel Lognormal</span></span>
+<span><span class="co">#&gt; Akaike's Information Criterion 320.8431  323.4638</span></span>
+<span><span class="co">#&gt; Bayesian Information Criterion 324.4564  327.0772</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; $d1440</span></span>
+<span><span class="co">#&gt; Goodness-of-fit statistics</span></span>
+<span><span class="co">#&gt;                                 Gumbel Lognormal</span></span>
+<span><span class="co">#&gt; Kolmogorov-Smirnov statistic 0.1639417 0.1804595</span></span>
+<span><span class="co">#&gt; Cramer-von Mises statistic   0.1485403 0.1895772</span></span>
+<span><span class="co">#&gt; Anderson-Darling statistic   0.7839431 0.9974622</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Goodness-of-fit criteria</span></span>
+<span><span class="co">#&gt;                                  Gumbel Lognormal</span></span>
+<span><span class="co">#&gt; Akaike's Information Criterion 338.5845  340.3576</span></span>
+<span><span class="co">#&gt; Bayesian Information Criterion 342.1978  343.9709</span></span></code></pre></div>
+<p>A partir de los resultados de las pruebas de bondad de ajuste, seleccionaremos la distribución de probabilidad que mejor se ajusta a nuestros datos y, en función de ello, construiremos dos data frames según el mejor ajuste</p>
+<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">df_gumbel</span><span class="op">&lt;-</span> <span class="va">max_preci</span><span class="op">[</span>,<span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">3</span>,<span class="fl">7</span>,<span class="fl">8</span>,<span class="fl">9</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="va">df_lognormal</span><span class="op">&lt;-</span> <span class="va">max_preci</span><span class="op">[</span>,<span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fl">4</span>,<span class="fl">5</span>,<span class="fl">6</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<p>Recuerda lo que hablamos de periodo de retorno y su vínculo con la probabilidad, por que ha llegado el momento de usarlo.</p>
+<p>Creemos un vector que contenga los periodos de retorno que nos interesan analizar y posteiormente la probabilidad de no ocurrencia</p>
+<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">#Periodo de retorno a analizar</span></span>
+<span><span class="va">TR</span><span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fl">5</span>,<span class="fl">10</span>,<span class="fl">25</span>,<span class="fl">50</span>,<span class="fl">75</span>,<span class="fl">100</span><span class="op">)</span></span>
+<span><span class="co">#Probabilidad de no ocurrencia</span></span>
+<span><span class="co">#ligada al periodo de retorno</span></span>
+<span><span class="va">p</span><span class="op">&lt;-</span> <span class="fl">1</span><span class="op">-</span><span class="op">(</span><span class="fl">1</span><span class="op">/</span><span class="va">TR</span><span class="op">)</span></span></code></pre></div>
+<p>Ahora que se ha determinado la probabilidad asociada y se ha identificado la distribución de probabilidad que mejor representa cada serie de datos, el siguiente paso consiste en realizar el ajuste de los datos a dicha distribución. Para ello se implementará una función en R, que luego aplicaremos de manera sistemática con apply() a toda la base de datos. Ojo en esta sección por que deberás corregirla, en esta práctica, utilizaremos la distribución de Gumbel para todos los casos a modo de ejemplo; sin embargo, lo correcto sería aplicar a cada serie la distribución que efectivamente ofrezca el mejor ajuste.</p>
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">#Función para distribución Gumbel para todas las duraciones</span></span>
+<span><span class="va">preci_cal</span><span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">col</span><span class="op">)</span><span class="op">{</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/pkg/texmex/man/dgumbel.html">qgumbel</a></span><span class="op">(</span><span class="va">p</span>,mu <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">col</span><span class="op">)</span>,sigma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">col</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="op">}</span></span>
+<span></span>
+<span><span class="co">#Ejecución de la función </span></span>
+<span><span class="va">m1</span><span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">df_gumbel</span>,<span class="fl">2</span>,<span class="va">preci_cal</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">m2</span><span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">df_lognormal</span>,<span class="fl">2</span>,<span class="va">preci_cal</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">## Combinar m1 y m2 en un solo data frame y reordenar las columnas </span></span>
+<span><span class="va">data</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="va">m1</span>, <span class="va">m2</span><span class="op">)</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">6</span>, <span class="fl">2</span>, <span class="fl">7</span>, <span class="fl">8</span>, <span class="fl">9</span>, <span class="fl">3</span>, <span class="fl">4</span>, <span class="fl">5</span><span class="op">)</span><span class="op">]</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span></span>
+<span><span class="co">#&gt;          d5      d10      d15      d20      d30      d60</span></span>
+<span><span class="co">#&gt; 1  8.441238 11.99450 15.10047 18.19092 21.84944 28.78101</span></span>
+<span><span class="co">#&gt; 2 11.159562 15.63346 19.36265 23.20012 27.40385 36.72146</span></span>
+<span><span class="co">#&gt; 3 12.959328 18.04277 22.18458 26.51664 31.08134 41.97873</span></span>
+<span><span class="co">#&gt; 4 15.233338 21.08695 25.75010 30.70708 35.72787 48.62130</span></span>
+<span><span class="co">#&gt; 5 16.920328 23.34529 28.39520 33.81578 39.17493 53.54914</span></span>
+<span><span class="co">#&gt; 6 17.900872 24.65792 29.93264 35.62268 41.17849 56.41339</span></span>
+<span><span class="co">#&gt;       d120     d360    d1440</span></span>
+<span><span class="co">#&gt; 1 33.44868 38.70312 46.03983</span></span>
+<span><span class="co">#&gt; 2 42.67043 49.63261 59.23381</span></span>
+<span><span class="co">#&gt; 3 48.77604 56.86889 67.96938</span></span>
+<span><span class="co">#&gt; 4 56.49049 66.01194 79.00679</span></span>
+<span><span class="co">#&gt; 5 62.21351 72.79477 87.19497</span></span>
+<span><span class="co">#&gt; 6 65.53994 76.73721 91.95425</span></span></code></pre></div>
+<p>Hasta ahora, hemos organizado los datos de precipitación según su duración y periodo de retorno. A continuación, calcularemos la intensidad de precipitación (cantidad de lluvia por unidad de tiempo). Utilicemos la función <code>sweep(X, MARGIN, STATS, FUN)</code> que aplica una operación entre <strong>X</strong> y <strong>STATS</strong> a lo largo de la margen indicada, por tanto **sweep(data, 2, duraciones, “/”)*60**, que divide cada columna de precipitación por su duración correspondiente y multiplica por 60 convirtiendo los valores a intensidad en mm/h.</p>
+<p>La función melt transforma la tabla de un formato “ancho” a un formato “largo”, de manera que cada fila representa un único valor de intensidad, junto con su duración y el periodo de retorno correspondiente.Esto facilita tanto el análisis estadístico como la creación de gráficos.</p>
+<div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"T"</span>, <span class="va">TR</span><span class="op">)</span></span>
+<span><span class="va">duraciones</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">gsub</a></span><span class="op">(</span><span class="st">"d"</span>, <span class="st">""</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">int</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/reshape2/man/melt.html">melt</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="https://rdrr.io/r/base/cbind.html">cbind</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sweep.html">sweep</a></span><span class="op">(</span><span class="va">data</span>,<span class="fl">2</span>,<span class="va">duraciones</span>,<span class="st">"/"</span><span class="op">)</span><span class="op">*</span><span class="fl">60</span>, </span>
+<span>        TR <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">gsub</a></span><span class="op">(</span><span class="st">"T"</span>, <span class="st">""</span>, <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  id.vars <span class="op">=</span> <span class="st">"TR"</span>,</span>
+<span>  variable.name <span class="op">=</span> <span class="st">"duracion"</span>,</span>
+<span>  value.name <span class="op">=</span> <span class="st">"intensidad"</span></span>
+<span><span class="op">)</span>                       </span>
+<span><span class="va">int</span><span class="op">$</span><span class="va">duracion</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/numeric.html">as.numeric</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">gsub</a></span><span class="op">(</span><span class="st">"d"</span>, <span class="st">""</span>, <span class="va">int</span><span class="op">$</span><span class="va">duracion</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">int</span>,<span class="fl">10</span><span class="op">)</span></span>
+<span><span class="co">#&gt;     TR duracion intensidad</span></span>
+<span><span class="co">#&gt; 1    2        5  101.29486</span></span>
+<span><span class="co">#&gt; 2    5        5  133.91474</span></span>
+<span><span class="co">#&gt; 3   10        5  155.51194</span></span>
+<span><span class="co">#&gt; 4   25        5  182.80006</span></span>
+<span><span class="co">#&gt; 5   50        5  203.04394</span></span>
+<span><span class="co">#&gt; 6   75        5  214.81046</span></span>
+<span><span class="co">#&gt; 7  100        5  223.13835</span></span>
+<span><span class="co">#&gt; 8    2       10   71.96699</span></span>
+<span><span class="co">#&gt; 9    5       10   93.80078</span></span>
+<span><span class="co">#&gt; 10  10       10  108.25665</span></span></code></pre></div>
+<p>Además observa que usamos la función <code><a href="https://rdrr.io/r/base/grep.html">gsub()</a></code> que funciona de la siguiente manera <strong>gsub(pattern, replacement, x)</strong> en donde:
+<em>pattern → el texto o expresión regular que quieres encontrar.
+</em>replacement → el texto que lo reemplazará.
+*x → el vector de caracteres donde se aplica la función.</p>
+<p>Muy bien ya tenemos todos los datos necesarios para poder armar la ecuación de Intensidad - Duración y Frecuencia, pero antes debes recordar dos cosas: logaritmos y regresión lineal múltiple. El primero tema lo revisaremos rápidamente (algunas reglas importantes), para el segundo tema te dejo un video muy corto y fácil de entender.</p>
+<div>
+<p style="text-align:center;">
+&lt;<iframe width="560" height="315" src="https://www.youtube.com/embed/XtDQD25Ejkc" title="¿Qué es la REGRESIÓN LINEAL MÚLTIPLE? 📈" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</p>
+</div>
+
+<p>Oserva este modelo de ecuación de curva IDF <span class="math inline">\(I = \frac{K \, T^{m}}{t^{n}}\)</span> en donde:</p>
+<ul>
+<li>I = Intensidad [mm/h]</li>
+<li>T = Periodo de retorno [años]</li>
+<li>t = tiempo de duración [minutos]</li>
+<li>k,m,n = constantes</li>
+</ul>
+<p>Si observamos la ecuación, notamos que contamos con datos de intensidad, periodo de retorno y tiempo de duración; por lo tanto, el objetivo será determinar las constantes. Para ello, se requiere aplicar una regresión lineal múltiple, dado que tenemos una variable dependiente y dos variables independientes. Ahora hagamos otra observación, esta ecuación no se ve lineal, pues ha llegado el momento de utilizar los logaritmos.</p>
+<p>Apliquemos logartimo a los dos lados e intenta llegar a este resultado: <span class="math inline">\(log I = \log K + m \log T - n \log t\)</span></p>
+<p>Renombremos a los componentes de la ecuación para que quede más evidente la ecuación lineal múltiple <span class="math inline">\(y = a_{0} + a_{1}X_{1} + a_{2}X_{2}\)</span></p>
+<p>Donde:</p>
+<ul>
+<li><span class="math inline">\(Y = log I\)</span></li>
+<li><span class="math inline">\(a_{0} = log K\)</span></li>
+<li><span class="math inline">\(a_{1} = m\)</span></li>
+<li><span class="math inline">\(X_{1} = log T\)</span></li>
+<li><span class="math inline">\(a_{2} = n\)</span></li>
+<li><span class="math inline">\(X_{2} = log t\)</span></li>
+</ul>
+<p>Como vimos es necesario transformar nuestra data a logaritmos. Y armar el modelo</p>
+<div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">log_data</span><span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html">log</a></span><span class="op">(</span><span class="va">int</span>,base <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/colnames.html">colnames</a></span><span class="op">(</span><span class="va">log_data</span><span class="op">)</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"log_tr"</span>,<span class="st">"log_t"</span>,<span class="st">"log_i"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Modelo lineal múltiple</span></span>
+<span><span class="va">modelo</span><span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html">lm</a></span><span class="op">(</span><span class="va">log_i</span> <span class="op">~</span> <span class="va">log_tr</span> <span class="op">+</span> <span class="va">log_t</span>, data <span class="op">=</span> <span class="va">log_data</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Resumen estadístico del ajuste del modelo</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">modelo</span><span class="op">)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Call:</span></span>
+<span><span class="co">#&gt; lm(formula = log_i ~ log_tr + log_t, data = log_data)</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Residuals:</span></span>
+<span><span class="co">#&gt;      Min       1Q   Median       3Q      Max </span></span>
+<span><span class="co">#&gt; -0.14431 -0.05005  0.01167  0.05431  0.11305 </span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Coefficients:</span></span>
+<span><span class="co">#&gt;             Estimate Std. Error t value Pr(&gt;|t|)    </span></span>
+<span><span class="co">#&gt; (Intercept)  2.59138    0.02893   89.56   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; log_tr       0.17814    0.01486   11.98   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; log_t       -0.70835    0.01178  -60.12   &lt;2e-16 ***</span></span>
+<span><span class="co">#&gt; ---</span></span>
+<span><span class="co">#&gt; Signif. codes:  </span></span>
+<span><span class="co">#&gt; 0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Residual standard error: 0.0696 on 60 degrees of freedom</span></span>
+<span><span class="co">#&gt; Multiple R-squared:  0.9843, Adjusted R-squared:  0.9838 </span></span>
+<span><span class="co">#&gt; F-statistic:  1879 on 2 and 60 DF,  p-value: &lt; 2.2e-16</span></span>
+<span><span class="va">modelo</span><span class="op">$</span><span class="va">coefficients</span></span>
+<span><span class="co">#&gt; (Intercept)      log_tr       log_t </span></span>
+<span><span class="co">#&gt;   2.5913849   0.1781426  -0.7083488</span></span></code></pre></div>
+<p>La instrucción <strong>summary(modelo)</strong> nos permite ver cómo se ajusta nuestro modelo de regresión lineal múltiple. Nos muestra si la variable dependiente tiene una relación significativa con las variables independientes y nos da indicadores de ajuste, como el R², que nos dice qué proporción de la variabilidad de la respuesta es explicada por el modelo (entre 0 y 1, donde valores más cercanos a 1 indican un mejor ajuste). Por otro lado, <strong>modelo$coefficients</strong> nos entrega los coeficientes estimados (intercepto y pendientes), que luego usamos para armar la ecuación final de la regresión.</p>
+<div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Asignación de variables establecidas</span></span>
+<span><span class="va">a0</span><span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">modelo</span><span class="op">$</span><span class="va">coefficients</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>,<span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">k</span><span class="op">&lt;-</span> <span class="fl">10</span><span class="op">^</span><span class="op">(</span><span class="va">a0</span><span class="op">)</span></span>
+<span><span class="va">a1</span><span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">modelo</span><span class="op">$</span><span class="va">coefficients</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span>,<span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">a2</span><span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">modelo</span><span class="op">$</span><span class="va">coefficients</span><span class="op">[</span><span class="fl">3</span><span class="op">]</span>,<span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">r2</span><span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/summary.html">summary</a></span><span class="op">(</span><span class="va">modelo</span><span class="op">)</span><span class="op">$</span><span class="va">r.squared</span>,<span class="fl">2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">#Ecuación Lineal</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span> <span class="st">"y = "</span>,<span class="va">a0</span>, <span class="st">"+ "</span>, <span class="va">a1</span>, <span class="st">"* x1"</span>,<span class="st">"+ "</span>, <span class="va">a2</span>, <span class="st">"* x2"</span>, <span class="st">" R2="</span>, <span class="va">r2</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] "y =  2.591 +  0.178 * x1 +  -0.708 * x2  R2= 0.98"</span></span></code></pre></div>
+<p>A partir de esta ecuación lineal, construye la ecuación IDF de la forma: <span class="math inline">\(log I = \log K + m \log T - n \log t\)</span></p>
+<p>Probemos la ecuación que generamos, obtendremos intensidades a partir de periodos de retorno y duraciones conocidas (las mismas que vinimos trabajando durante la clase)</p>
+<div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">int</span><span class="op">$</span><span class="va">i_cal</span><span class="op">&lt;-</span><span class="op">(</span><span class="va">k</span><span class="op">*</span><span class="op">(</span><span class="va">int</span><span class="op">$</span><span class="va">TR</span><span class="op">^</span><span class="va">a1</span><span class="op">)</span><span class="op">)</span><span class="op">/</span><span class="op">(</span><span class="va">int</span><span class="op">$</span><span class="va">duracion</span><span class="op">^</span><span class="op">(</span><span class="op">-</span><span class="va">a2</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Grafiquemos </span></span>
+<span><span class="va">int</span><span class="op">$</span><span class="va">TR_g</span><span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="va">int</span><span class="op">$</span><span class="va">TR</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">'2'</span>, <span class="st">'5'</span>, <span class="st">'10'</span>, <span class="st">'25'</span>, <span class="st">'50'</span>, </span>
+<span>                                           <span class="st">'75'</span>, <span class="st">'100'</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">int</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">duracion</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="co"># Líneas sobre i_cal</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">i_cal</span>, color <span class="op">=</span> <span class="va">TR_g</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="co"># Puntos sobre intensidad</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">intensidad</span>, color <span class="op">=</span> <span class="va">TR_g</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">1.2</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_y_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">300</span>, by <span class="op">=</span> <span class="fl">50</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html">scale_x_continuous</a></span><span class="op">(</span>breaks <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">1600</span>, by <span class="op">=</span> <span class="fl">200</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span></span>
+<span>    x <span class="op">=</span> <span class="st">"Duración t [min]"</span>,</span>
+<span>    y <span class="op">=</span> <span class="st">"Intensidad [mm/h]"</span>,</span>
+<span>    color <span class="op">=</span> <span class="st">"TR [años]"</span>,</span>
+<span>    title <span class="op">=</span> <span class="st">"Curvas IDF"</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_light</a></span><span class="op">(</span>base_size <span class="op">=</span> <span class="fl">14</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span></span>
+<span>    legend.position <span class="op">=</span> <span class="st">"right"</span>,</span>
+<span>    legend.title <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_text</a></span><span class="op">(</span>face <span class="op">=</span> <span class="st">"bold"</span><span class="op">)</span>,</span>
+<span>    plot.title <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_text</a></span><span class="op">(</span>face <span class="op">=</span> <span class="st">"bold"</span>, hjust <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
+<span>  <span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="04-idf_files/figure-html/unnamed-chunk-11-1.png" width="672"></div>
+</div>
+<div id="trabajo-autónomo-2" class="section level2" number="4.6">
+<h2>
+<span class="header-section-number">4.6</span> 📝 TRABAJO AUTÓNOMO<a class="anchor" aria-label="anchor" href="#trabajo-aut%C3%B3nomo-2"><i class="fas fa-link"></i></a>
+</h2>
+<p>En este taller se obtendrá curvas de Intensidad, Duración y Frecuencia. El taller se entregará de manera individual y se utilizarán el archivo <strong>Datos_Taller_EPMAPS_RUMIPAMBA</strong>, que se encuentra en la carpeta Documentos de repositorio de Github, obteniendo los siguientes resultados:</p>
+<p>Tabla de resultado de la prueba de bondad de Kolmogorov-Smirnov para las distribuciones de probabilidad (log-normal y Gumbel) que contenga (Ks y Ks crítico) y selección de la función de probabilidad empleada para cada duración de evento.</p>
+<ul>
+<li><p>Precipitaciones calculadas, para cada duración de evento, con la distribución de probabilidad que tenga mejor ajuste.</p></li>
+<li><p>Ecuaciones de Intensidad, duración y frecuencia IDF obtenida.</p></li>
+<li><p>Gráfico de curvas IDF (observadas y calculadas)</p></li>
+</ul>
+<p>El taller deberá ser entregado el día y hora acordada en formato pdf, a través del aula virtual.</p>
+
+</div>
+</div>
+
+
+
+  <div class="chapter-nav">
+<div class="prev"><a href="ajuste-de-distribuciones-y-pruebas-de-bondad.html"><span class="header-section-number">3</span> Ajuste de distribuciones y pruebas de Bondad</a></div>
+<div class="next"><a href="graficar-datos-espaciales-shp-en-r.html"><span class="header-section-number">5</span> Graficar datos espaciales (SHP) en R</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#curvas-de-intensidad-duraci%C3%B3n-y-frecuencia"><span class="header-section-number">4</span> Curvas de Intensidad, Duración y Frecuencia</a></li>
+<li><a class="nav-link" href="#objetivo-de-la-pr%C3%A1ctica-3"><span class="header-section-number">4.1</span> Objetivo de la práctica</a></li>
+<li><a class="nav-link" href="#resultados-de-la-pr%C3%A1ctica-3"><span class="header-section-number">4.2</span> Resultados de la práctica</a></li>
+<li><a class="nav-link" href="#instalaci%C3%B3n-de-las-librer%C3%ADas-necesarias-3"><span class="header-section-number">4.3</span> Instalación de las librerías necesarias</a></li>
+<li><a class="nav-link" href="#que-datos-usaremos-en-la-clase-3"><span class="header-section-number">4.4</span> ¿Que datos usaremos en la clase?</a></li>
+<li><a class="nav-link" href="#empecemos-3"><span class="header-section-number">4.5</span> Empecemos</a></li>
+<li><a class="nav-link" href="#trabajo-aut%C3%B3nomo-2"><span class="header-section-number">4.6</span> 📝 TRABAJO AUTÓNOMO</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/curso-aprendiendoR/curso-R.git/blob/master/04-idf.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/curso-aprendiendoR/curso-R.git/edit/master/04-idf.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Hidrología Aplicada</strong>" was written by Paola Guerrero. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>
