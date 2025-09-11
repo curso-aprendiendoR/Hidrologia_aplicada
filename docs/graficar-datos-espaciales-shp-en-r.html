@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Capítulo 5 Graficar datos espaciales (SHP) en R | Hidrología Aplicada</title>
+<meta name="author" content="Paola Guerrero">
+<meta name="description" content="5.1 Objetivo de la practica Comprender el procedimiento para importar archivos geoespaciales en formato shapefile en R e identificar los pasos básicos para representar mapas sencillos a partir de...">
+<meta name="generator" content="bookdown 0.44 with bs4_book()">
+<meta property="og:title" content="Capítulo 5 Graficar datos espaciales (SHP) en R | Hidrología Aplicada">
+<meta property="og:type" content="book">
+<meta property="og:description" content="5.1 Objetivo de la practica Comprender el procedimiento para importar archivos geoespaciales en formato shapefile en R e identificar los pasos básicos para representar mapas sencillos a partir de...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Capítulo 5 Graficar datos espaciales (SHP) en R | Hidrología Aplicada">
+<meta name="twitter:description" content="5.1 Objetivo de la practica Comprender el procedimiento para importar archivos geoespaciales en formato shapefile en R e identificar los pasos básicos para representar mapas sencillos a partir de...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Sen-0.4.9/font.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM%20Mono&amp;display=swap" rel="stylesheet">
+<link href="libs/Bitter-0.4.9/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.8.0/transition.js"></script><script src="libs/bs3compat-0.8.0/tabs.js"></script><script src="libs/bs3compat-0.8.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Hidrología Aplicada</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Introducción</a></li>
+<li class="book-part">INTRODUCCIÓN AL CURSO</li>
+<li><a class="" href="manejo-de-datos-hidrometeorol%C3%B3gicos.html"><span class="header-section-number">1</span> Manejo de Datos Hidrometeorológicos</a></li>
+<li class="book-part">DISTRIBUCIÓN DE PROBABILIDADES</li>
+<li><a class="" href="introducci%C3%B3n-a-las-distribuciones-de-probabilidad-en-r.html"><span class="header-section-number">2</span> Introducción a las distribuciones de probabilidad en R</a></li>
+<li><a class="" href="ajuste-de-distribuciones-y-pruebas-de-bondad.html"><span class="header-section-number">3</span> Ajuste de distribuciones y pruebas de Bondad</a></li>
+<li class="book-part">LLUVIAS INTENSAS</li>
+<li><a class="" href="curvas-de-intensidad-duraci%C3%B3n-y-frecuencia.html"><span class="header-section-number">4</span> Curvas de Intensidad, Duración y Frecuencia</a></li>
+<li class="book-part">GRÁFICOS</li>
+<li><a class="active" href="graficar-datos-espaciales-shp-en-r.html"><span class="header-section-number">5</span> Graficar datos espaciales (SHP) en R</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/curso-aprendiendoR/curso-R.git">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="graficar-datos-espaciales-shp-en-r" class="section level1" number="5">
+<h1>
+<span class="header-section-number">Capítulo 5</span> Graficar datos espaciales (SHP) en R<a class="anchor" aria-label="anchor" href="#graficar-datos-espaciales-shp-en-r"><i class="fas fa-link"></i></a>
+</h1>
+<div id="objetivo-de-la-practica" class="section level2" number="5.1">
+<h2>
+<span class="header-section-number">5.1</span> Objetivo de la practica<a class="anchor" aria-label="anchor" href="#objetivo-de-la-practica"><i class="fas fa-link"></i></a>
+</h2>
+<p>Comprender el procedimiento para importar archivos geoespaciales en formato shapefile en R e identificar los pasos básicos para representar mapas sencillos a partir de dichos datos.</p>
+</div>
+<div id="resultados-de-la-práctica-4" class="section level2" number="5.2">
+<h2>
+<span class="header-section-number">5.2</span> Resultados de la práctica<a class="anchor" aria-label="anchor" href="#resultados-de-la-pr%C3%A1ctica-4"><i class="fas fa-link"></i></a>
+</h2>
+<p>Importar un archivo shp en R y generar un mapa básico que muestre la información contenida en dicho archivo, comprendiendo su utilidad como insumo para la generación ágil de mapas.</p>
+</div>
+<div id="instalación-de-librerias-necesarias" class="section level2" number="5.3">
+<h2>
+<span class="header-section-number">5.3</span> Instalación de librerias necesarias<a class="anchor" aria-label="anchor" href="#instalaci%C3%B3n-de-librerias-necesarias"><i class="fas fa-link"></i></a>
+</h2>
+<p>Para este clase necesitaremos <strong>1</strong> librería que si aún no las has usado es importante que las instales previamente.</p>
+<ul>
+<li>librería <code>sf</code>: permite manejar y analizar datos espaciales en R mediante el estándar simple features, facilitando la lectura, transformación y visualización de información geográfica.</li>
+</ul>
+<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://r-spatial.github.io/sf/">sf</a></span><span class="op">)</span></span>
+<span><span class="co">#&gt; Linking to GEOS 3.11.2, GDAL 3.8.2, PROJ 9.3.1; sf_use_s2()</span></span>
+<span><span class="co">#&gt; is TRUE</span></span></code></pre></div>
+</div>
+<div id="que-datos-usaremos-en-la-clase-4" class="section level2" number="5.4">
+<h2>
+<span class="header-section-number">5.4</span> Que datos usaremos en la clase<a class="anchor" aria-label="anchor" href="#que-datos-usaremos-en-la-clase-4"><i class="fas fa-link"></i></a>
+</h2>
+<p>Para esta práctica se utilizarán dos datos de dos tipos diferentes. El primer insumo corresponde al límite del Distrito Metropolitano de Quito en formato shapefile (SHP), que permitirá la representación espacial del área de estudio. El segundo insumo es un archivo en formato CSV, que contiene las coordenadas (x, y) de 17 puntos: 9 estaciones de la Red Metropolitana de Monitoreo Atmosférico de Quito y 8 puntos de referencia obtenidos de la base ERA5. Estos datos se emplearán para ilustrar la integración de información vectorial y tabular en un entorno SIG desde R.</p>
+</div>
+<div id="empecemos-4" class="section level2" number="5.5">
+<h2>
+<span class="header-section-number">5.5</span> Empecemos<a class="anchor" aria-label="anchor" href="#empecemos-4"><i class="fas fa-link"></i></a>
+</h2>
+<p>Antes de empezar cualquier proceso que requiera un sistema de referencia de coordenadas para trabajar, es necesario y muy importante definir este sistema que utilizaremos para nuestro análisis. Es crucial que todos los recursos y datos estén en el mismo sistema de referencia para asegurar la coherencia y precisión en el análisis. Si los datos provienen de diferentes fuentes y tienen sistemas de referencia distintos, es necesario transformarlos al sistema de referencia común. En esta ocación se empleará el sistema de coordenadas UTM.</p>
+<p>En la línea de codigo que veremos a continuación, únicamente estamos almacenando en una variable el sistema de coordenadas con el que trabajaremos durante el proyecto; tenerlo como una variable nos ahorrará mucho tiempo de escritura cada vez que lo necesitemos.</p>
+<div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">utm17s</span> <span class="op">&lt;-</span> <span class="st">"+proj=utm +zone=17 +south +datum=WGS84 +units=m +no_defs"</span></span></code></pre></div>
+<p>Emplearemos la función <code>shapefile()</code>, de la librería sp, para cargar archivos tipo shapefile (SHP) y posteriormente con la función <code><a href="https://rdrr.io/r/base/print.html">print()</a></code> visualizaremos la información que contiene el shape, este paso es fundamental ya que aquí podremos comprobar el sistema de referencia de coordenadas en el que está el archivo.</p>
+<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">DMQ</span><span class="op">&lt;-</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_read.html">st_read</a></span><span class="op">(</span><span class="st">"./Documentos/DMQ_arc/limite_dmq.shp"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Reading layer `limite_dmq' from data source </span></span>
+<span><span class="co">#&gt;   `D:\PAO\2025B\Hidrologia_Aplicada\Hidrologia_aplicada\Documentos\DMQ_arc\limite_dmq.shp' </span></span>
+<span><span class="co">#&gt;   using driver `ESRI Shapefile'</span></span>
+<span><span class="co">#&gt; Simple feature collection with 1 feature and 1 field</span></span>
+<span><span class="co">#&gt; Geometry type: POLYGON</span></span>
+<span><span class="co">#&gt; Dimension:     XY</span></span>
+<span><span class="co">#&gt; Bounding box:  xmin: 450069.9 ymin: 9934660 xmax: 536741.5 ymax: 10028270</span></span>
+<span><span class="co">#&gt; Projected CRS: quitow84</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">DMQ</span><span class="op">)</span> <span class="co"># Nos mostrará la información del shapefile</span></span>
+<span><span class="co">#&gt; Simple feature collection with 1 feature and 1 field</span></span>
+<span><span class="co">#&gt; Geometry type: POLYGON</span></span>
+<span><span class="co">#&gt; Dimension:     XY</span></span>
+<span><span class="co">#&gt; Bounding box:  xmin: 450069.9 ymin: 9934660 xmax: 536741.5 ymax: 10028270</span></span>
+<span><span class="co">#&gt; Projected CRS: quitow84</span></span>
+<span><span class="co">#&gt;           NOMBRE                       geometry</span></span>
+<span><span class="co">#&gt; 1 limite del DMQ POLYGON ((504335.4 10027355...</span></span></code></pre></div>
+<p>Observemos que el CRS (Sistema de referencia de coordenadas) no corresponde a UTM, por lo que será necesario cambiar de sistema al que hemos establecido como CRS del proyecto.</p>
+<p>Al cargar un archivo vectorial con el paquete sf, este se convierte en un objeto de tipo sf (simple features). A estos objetos es necesario verificar y asignarles un sistema de referencia de coordenadas (CRS). Primero se debe declarar el CRS original (si no viene definido en el archivo) y, posteriormente, se puede transformar a otro sistema de coordenadas.</p>
+<ul>
+<li><p><code><a href="https://r-spatial.github.io/sf/reference/st_crs.html">st_crs()</a></code> permite consultar o asignar un sistema de coordenadas a un objeto sf.</p></li>
+<li><p><code><a href="https://r-spatial.github.io/sf/reference/st_transform.html">st_transform()</a></code> se utiliza para cambiar el sistema de coordenadas de un objeto sf a otro CRS</p></li>
+</ul>
+<p>En las líneas de código anteriores verificamos que el archivo tenga definido un SRC y además observamos que este no corresponde al sistema de referencia del proyecto. En esta ocación no será necesario utilizar la función <code><a href="https://r-spatial.github.io/sf/reference/st_crs.html">st_crs()</a></code>, pero es muy importante transformar el SRC.</p>
+<p>Para imprimir el archivo con la geometría, usaremos dos funciones: <code><a href="https://rdrr.io/r/graphics/plot.default.html">plot()</a></code> y <code><a href="https://r-spatial.github.io/sf/reference/st_geometry.html">st_geometry()</a></code>. Recuerda que <strong>plot</strong> ya lo hemos usado varias veces y es el encargado de de graficas, por otra parte <strong>st_geometry</strong> extrae la geometría del objeto.</p>
+<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">DMQ</span><span class="op">&lt;-</span> <span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_transform.html">st_transform</a></span><span class="op">(</span><span class="va">DMQ</span>, crs <span class="op">=</span> <span class="va">utm17s</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/print.html">print</a></span><span class="op">(</span><span class="va">DMQ</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Simple feature collection with 1 feature and 1 field</span></span>
+<span><span class="co">#&gt; Geometry type: POLYGON</span></span>
+<span><span class="co">#&gt; Dimension:     XY</span></span>
+<span><span class="co">#&gt; Bounding box:  xmin: 728348 ymin: 9934644 xmax: 815024.9 ymax: 10028270</span></span>
+<span><span class="co">#&gt; Projected CRS: +proj=utm +zone=17 +south +datum=WGS84 +units=m +no_defs</span></span>
+<span><span class="co">#&gt;           NOMBRE                       geometry</span></span>
+<span><span class="co">#&gt; 1 limite del DMQ POLYGON ((782609.7 10027358...</span></span>
+<span></span>
+<span><span class="co">#Imprimir el archivo de datos espaciales</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_geometry.html">st_geometry</a></span><span class="op">(</span><span class="va">DMQ</span><span class="op">)</span>, axes<span class="op">=</span><span class="cn">TRUE</span>, main <span class="op">=</span> <span class="st">"Distrito Metropolitano de Quito"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="05-manejo_shp_files/figure-html/unnamed-chunk-4-1.png" width="672"></div>
+<p>Ahora carguemos el archivo txt que contiene la ubicación de 17 estaciones. Observa que usamos la función <code><a href="https://rdrr.io/r/utils/read.table.html">read.csv()</a></code> para leer el archivo CSV donde los valores están separados por comas.</p>
+<div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">EST.XY</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/read.table.html">read.csv</a></span><span class="op">(</span><span class="st">"./Documentos/Estaciones.csv"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">EST.XY</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   ESTACION  ALT    LON     LAT</span></span>
+<span><span class="co">#&gt; 1      BEL 2797 779400 9980085</span></span>
+<span><span class="co">#&gt; 2      CAR 2659 784166 9989120</span></span>
+<span><span class="co">#&gt; 3      CEN 2820 777160 9975660</span></span>
+<span><span class="co">#&gt; 4      COT 2752 778596 9988076</span></span>
+<span><span class="co">#&gt; 5      CAM 2922 777171 9972341</span></span>
+<span><span class="co">#&gt; 6      GUA 3047 772559 9963399</span></span></code></pre></div>
+<p><code>st_a_sf()</code> convierte un data frame regular (EST.XY) en un objeto de tipo sf al asignarle coordenadas espaciales.Además observa que asignamos al objeto un sistema de coordenadas proyectadas.</p>
+<div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">EST.XY</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_as_sf.html">st_as_sf</a></span><span class="op">(</span><span class="va">EST.XY</span>, coords <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"LON"</span>, <span class="st">"LAT"</span><span class="op">)</span>, crs <span class="op">=</span> <span class="va">utm17s</span><span class="op">)</span></span></code></pre></div>
+<p>Una vez que todos nuestros datos estén en el mismo sistema de referencia, resulta sencillo generar gráficos que combinan tanto las estaciones como el contorno del Distrito Metropolitano de Quito (DMQ). La homogeneidad en el sistema de referencia facilita la superposición de las capas de datos.</p>
+<p>Grafiquemos un mapa donde se visualice el polígono del Distrito Metropolitano de Quito y, sobre él, la ubicación y nombre de las estaciones.</p>
+<p>Este código dibuja primero el límite del Distrito Metropolitano de Quito usando <strong>plot(st_geometry(DMQ))</strong>, añadiendo ejes y un título al mapa. Luego, con <strong>plot(st_geometry(EST.XY), add=TRUE)</strong> se colocan sobre el mapa los puntos que representan las estaciones, usando un símbolo circular sencillo. Finalmente, con <strong>text(st_geometry(EST.XY))</strong> se añaden las etiquetas de cada estación justo encima de su punto, tomando los nombres de la columna ESTACION.</p>
+<div class="sourceCode" id="cb54"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Graficar el polígono del DMQ</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_geometry.html">st_geometry</a></span><span class="op">(</span><span class="va">DMQ</span><span class="op">)</span>, axes <span class="op">=</span> <span class="cn">TRUE</span>, main <span class="op">=</span> <span class="st">"Distrito Metropolitano de Quito"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Agregar las estaciones como puntos</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_geometry.html">st_geometry</a></span><span class="op">(</span><span class="va">EST.XY</span><span class="op">)</span>, col <span class="op">=</span> <span class="st">"black"</span>, pch <span class="op">=</span> <span class="fl">21</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Agregar etiquetas a los puntos</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/text.html">text</a></span><span class="op">(</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_coordinates.html">st_coordinates</a></span><span class="op">(</span><span class="va">EST.XY</span><span class="op">)</span>, labels <span class="op">=</span> <span class="va">EST.XY</span><span class="op">$</span><span class="va">ESTACION</span>, pos <span class="op">=</span> <span class="fl">3</span>, cex <span class="op">=</span> <span class="fl">0.7</span>, col <span class="op">=</span> <span class="st">"black"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="05-manejo_shp_files/figure-html/unnamed-chunk-7-1.png" width="672"></div>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="curvas-de-intensidad-duraci%C3%B3n-y-frecuencia.html"><span class="header-section-number">4</span> Curvas de Intensidad, Duración y Frecuencia</a></div>
+<div class="empty"></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#graficar-datos-espaciales-shp-en-r"><span class="header-section-number">5</span> Graficar datos espaciales (SHP) en R</a></li>
+<li><a class="nav-link" href="#objetivo-de-la-practica"><span class="header-section-number">5.1</span> Objetivo de la practica</a></li>
+<li><a class="nav-link" href="#resultados-de-la-pr%C3%A1ctica-4"><span class="header-section-number">5.2</span> Resultados de la práctica</a></li>
+<li><a class="nav-link" href="#instalaci%C3%B3n-de-librerias-necesarias"><span class="header-section-number">5.3</span> Instalación de librerias necesarias</a></li>
+<li><a class="nav-link" href="#que-datos-usaremos-en-la-clase-4"><span class="header-section-number">5.4</span> Que datos usaremos en la clase</a></li>
+<li><a class="nav-link" href="#empecemos-4"><span class="header-section-number">5.5</span> Empecemos</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/curso-aprendiendoR/curso-R.git/blob/master/05-manejo_shp.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/curso-aprendiendoR/curso-R.git/edit/master/05-manejo_shp.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Hidrología Aplicada</strong>" was written by Paola Guerrero. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>

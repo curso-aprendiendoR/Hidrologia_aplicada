@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Capítulo 3 Ajuste de distribuciones y pruebas de Bondad | Hidrología Aplicada</title>
+<meta name="author" content="Paola Guerrero">
+<meta name="description" content="3.1 Objetivo de la práctica Aplicar el análisis de frecuencia hidrológica a una serie de precipitaciones máximas, ajustando los datos a una distribución de probabilidad, para estimar la lluvia...">
+<meta name="generator" content="bookdown 0.44 with bs4_book()">
+<meta property="og:title" content="Capítulo 3 Ajuste de distribuciones y pruebas de Bondad | Hidrología Aplicada">
+<meta property="og:type" content="book">
+<meta property="og:description" content="3.1 Objetivo de la práctica Aplicar el análisis de frecuencia hidrológica a una serie de precipitaciones máximas, ajustando los datos a una distribución de probabilidad, para estimar la lluvia...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Capítulo 3 Ajuste de distribuciones y pruebas de Bondad | Hidrología Aplicada">
+<meta name="twitter:description" content="3.1 Objetivo de la práctica Aplicar el análisis de frecuencia hidrológica a una serie de precipitaciones máximas, ajustando los datos a una distribución de probabilidad, para estimar la lluvia...">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/6.4.6/fuse.js" integrity="sha512-zv6Ywkjyktsohkbp9bb45V6tEMoWhzFzXis+LrMehmJZZSys19Yxf1dopHx7WzIKxr5tK2dVcYmaCk2uqdjF4A==" crossorigin="anonymous"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><link href="libs/Sen-0.4.9/font.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM%20Mono&amp;display=swap" rel="stylesheet">
+<link href="libs/Bitter-0.4.9/font.css" rel="stylesheet">
+<script src="libs/bs3compat-0.8.0/transition.js"></script><script src="libs/bs3compat-0.8.0/tabs.js"></script><script src="libs/bs3compat-0.8.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><!-- CSS --><style type="text/css">
+    
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  </style>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">Hidrología Aplicada</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">Introducción</a></li>
+<li class="book-part">INTRODUCCIÓN AL CURSO</li>
+<li><a class="" href="manejo-de-datos-hidrometeorol%C3%B3gicos.html"><span class="header-section-number">1</span> Manejo de Datos Hidrometeorológicos</a></li>
+<li class="book-part">DISTRIBUCIÓN DE PROBABILIDADES</li>
+<li><a class="" href="introducci%C3%B3n-a-las-distribuciones-de-probabilidad-en-r.html"><span class="header-section-number">2</span> Introducción a las distribuciones de probabilidad en R</a></li>
+<li><a class="active" href="ajuste-de-distribuciones-y-pruebas-de-bondad.html"><span class="header-section-number">3</span> Ajuste de distribuciones y pruebas de Bondad</a></li>
+<li class="book-part">LLUVIAS INTENSAS</li>
+<li><a class="" href="curvas-de-intensidad-duraci%C3%B3n-y-frecuencia.html"><span class="header-section-number">4</span> Curvas de Intensidad, Duración y Frecuencia</a></li>
+<li class="book-part">GRÁFICOS</li>
+<li><a class="" href="graficar-datos-espaciales-shp-en-r.html"><span class="header-section-number">5</span> Graficar datos espaciales (SHP) en R</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/curso-aprendiendoR/curso-R.git">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="ajuste-de-distribuciones-y-pruebas-de-bondad" class="section level1" number="3">
+<h1>
+<span class="header-section-number">Capítulo 3</span> Ajuste de distribuciones y pruebas de Bondad<a class="anchor" aria-label="anchor" href="#ajuste-de-distribuciones-y-pruebas-de-bondad"><i class="fas fa-link"></i></a>
+</h1>
+<div id="objetivo-de-la-práctica-2" class="section level2" number="3.1">
+<h2>
+<span class="header-section-number">3.1</span> Objetivo de la práctica<a class="anchor" aria-label="anchor" href="#objetivo-de-la-pr%C3%A1ctica-2"><i class="fas fa-link"></i></a>
+</h2>
+<p>Aplicar el análisis de frecuencia hidrológica a una serie de precipitaciones máximas, ajustando los datos a una distribución de probabilidad, para estimar la lluvia esperada en diferentes periodos de retorno y comprobar, con pruebas estadísticas, si el ajuste realizado describe adecuadamente el comportamiento de los datos</p>
+</div>
+<div id="resultados-de-la-práctica-2" class="section level2" number="3.2">
+<h2>
+<span class="header-section-number">3.2</span> Resultados de la práctica<a class="anchor" aria-label="anchor" href="#resultados-de-la-pr%C3%A1ctica-2"><i class="fas fa-link"></i></a>
+</h2>
+<p>Aplicar un análisis de frecuencia a datos hidrológicos, realizar el ajuste a distribuciones de probabilidad y evaluar la validez estadística de dicho ajuste</p>
+</div>
+<div id="instalación-de-las-librerías-necesarias-2" class="section level2" number="3.3">
+<h2>
+<span class="header-section-number">3.3</span> Instalación de las librerías necesarias<a class="anchor" aria-label="anchor" href="#instalaci%C3%B3n-de-las-librer%C3%ADas-necesarias-2"><i class="fas fa-link"></i></a>
+</h2>
+<p>Para este clase necesitaremos <strong>4</strong> librerías que si aún no las has usado es importante que las instales previamente.</p>
+<ul>
+<li>librería <code>readxl</code>: Lectura de datos tipo xlsx</li>
+<li>librería <code>texmex</code>: Ajuste de distribuciones de probabilidad</li>
+<li>librería <code>fitdistrplus</code>: Ajuste de distribuciones, evaluación y diagnóstico de ajustes</li>
+<li>librería <code>ggplot2</code>: Producción de gráficos</li>
+</ul>
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://readxl.tidyverse.org">"readxl"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://github.com/harrysouthworth/texmex">"texmex"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://lbbe.univ-lyon1.fr/fr/fitdistrplus">"fitdistrplus"</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="st"><a href="https://ggplot2.tidyverse.org">"ggplot2"</a></span><span class="op">)</span></span></code></pre></div>
+</div>
+<div id="que-datos-usaremos-en-la-clase-2" class="section level2" number="3.4">
+<h2>
+<span class="header-section-number">3.4</span> ¿Que datos usaremos en la clase?<a class="anchor" aria-label="anchor" href="#que-datos-usaremos-en-la-clase-2"><i class="fas fa-link"></i></a>
+</h2>
+<p>Para esta práctica se utilizarán los registros de precipitaciones máximas, con una duración de 1440 minutos, de la estación M0003–Izobamba (Código P16).</p>
+<div class="figure" style="text-align: center">
+<img src="imagen/ubicacion_izobamba.png" alt="Ubicación de la Estación Izomaba, sector de Cutuglahua, al sur de Quito" width="75%"><p class="caption">
+(#fig:Ubicación_Izobamba)Ubicación de la Estación Izomaba, sector de Cutuglahua, al sur de Quito
+</p>
+</div>
+<div class="figure" style="text-align: center">
+<img src="imagen/izobamba.png" alt="Información Estación Izobamba" width="75%"><p class="caption">
+(#fig:Información_Izobamba)Información Estación Izobamba
+</p>
+</div>
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">#Carguemos y almacenemos el archivo</span></span>
+<span></span>
+<span><span class="va">max_preci</span><span class="op">&lt;-</span><span class="fu"><a href="https://readxl.tidyverse.org/reference/read_excel.html">read_excel</a></span><span class="op">(</span><span class="st">"./Documentos/Precipitacion_maxima_IZOBAMBA.xlsx"</span>,</span>
+<span>                      skip <span class="op">=</span> <span class="fl">1</span> <span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">max_preci</span><span class="op">)</span></span>
+<span><span class="co">#&gt; # A tibble: 6 × 10</span></span>
+<span><span class="co">#&gt;    Year    d5   d10   d15   d20   d30   d60  d120  d360</span></span>
+<span><span class="co">#&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span><span class="co">#&gt; 1  1962   9    14.8  12.8  13.5  14.1  16.8  20.4  27  </span></span>
+<span><span class="co">#&gt; 2  1963   9.2  10.5  12.3  14.3  17.5  23.6  25.6  28.8</span></span>
+<span><span class="co">#&gt; 3  1964   9.5  12.2  14.7  15.6  20.1  24.3  33.2  37.8</span></span>
+<span><span class="co">#&gt; 4  1965   8.8  13    16.2  17    20.4  35    39.4  44.4</span></span>
+<span><span class="co">#&gt; 5  1966   9    11.1  12.9  15    18.5  19.3  22.2  25.8</span></span>
+<span><span class="co">#&gt; 6  1967   6.5   7.2   8.5  10    14    20.8  24.8  28.2</span></span>
+<span><span class="co">#&gt; # ℹ 1 more variable: d1440 &lt;dbl&gt;</span></span></code></pre></div>
+</div>
+<div id="empecemos-2" class="section level2" number="3.5">
+<h2>
+<span class="header-section-number">3.5</span> Empecemos<a class="anchor" aria-label="anchor" href="#empecemos-2"><i class="fas fa-link"></i></a>
+</h2>
+<p>El archivo contiene preciptaciones máximas para diferentes duraciones, sin embargo en esta clase evaluaremos únicamente los datos de precipitación máxima con duración de 1440 minutos, por lo que crearemos un vector unicamente con esos datos</p>
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">preci_dmin</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span>d1440 <span class="op">=</span> <span class="va">max_preci</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># Creemos un Histograma Sencillo</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html">hist</a></span><span class="op">(</span><span class="va">preci_dmin</span><span class="op">$</span><span class="va">d1440</span>,main<span class="op">=</span><span class="st">""</span>, xlab <span class="op">=</span> <span class="st">"Precipitación duración 1440m"</span><span class="op">)</span> </span></code></pre></div>
+<div class="inline-figure"><img src="03-pruebas_bondad_files/figure-html/unnamed-chunk-3-1.png" width="672"></div>
+<p>Como puedes observar en el histograma los valores de precipitación se encuentran sesgados, por lo ajustaremos a una función de distribución que permita el análisis de valores extremos. Durante la clase trabajaremos con la distribución de Gumbel (distribución generalizada de valores extremos).</p>
+</div>
+<div id="ajuste-a-distribución-teórica" class="section level2" number="3.6">
+<h2>
+<span class="header-section-number">3.6</span> Ajuste a distribución teórica<a class="anchor" aria-label="anchor" href="#ajuste-a-distribuci%C3%B3n-te%C3%B3rica"><i class="fas fa-link"></i></a>
+</h2>
+<p>Las funciones de distribución de probabilidad se relacionan directamente con la estimación de probabilidades de ocurrencia de eventos hidrológicos. En este contexto, el primer paso consiste en asociar a cada dato observado una probabilidad empírica de excedencia o de no ocurrencia (probabilidad de que un evento no ocurra en un año dado), la cual se vincula con el concepto de periodo de retorno. El periodo de retorno, se define como el intervalo de tiempo promedio entre eventos que igualan o superan una determinada magnitud, y se calcula generalmente como: <span class="math inline">\(Tr = \\frac{n+1}{m}\)</span> donde n es el número total de datos y m el orden del dato en la serie ordenada</p>
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">#Ordenemos los datos de mayor a menor</span></span>
+<span><span class="va">preci_dmin</span><span class="op">$</span><span class="va">d1440</span> <span class="op">&lt;-</span> <span class="va">preci_dmin</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/order.html">order</a></span><span class="op">(</span><span class="va">preci_dmin</span><span class="op">$</span><span class="va">d1440</span>, decreasing <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>, <span class="op">]</span></span>
+<span></span>
+<span><span class="co">#Obtengamos el número de datos y una secuencia del 1 a n</span></span>
+<span><span class="co">#Esto será m el orden de dato</span></span>
+<span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/nrow.html">nrow</a></span><span class="op">(</span><span class="va">preci_dmin</span><span class="op">)</span></span>
+<span><span class="va">i</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq_len</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">#Calculemos el periodo de retorno y la probabilidad</span></span>
+<span><span class="co">#Observa que la porbabilidad es de no ocurrencia </span></span>
+<span><span class="va">preci_dmin</span><span class="op">$</span><span class="va">Tr</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="op">(</span><span class="va">n</span> <span class="op">+</span> <span class="fl">1</span><span class="op">)</span> <span class="op">/</span> <span class="va">i</span>,<span class="fl">2</span><span class="op">)</span></span>
+<span><span class="va">preci_dmin</span><span class="op">$</span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fl">1</span> <span class="op">-</span> <span class="fl">1</span> <span class="op">/</span> <span class="va">preci_dmin</span><span class="op">$</span><span class="va">Tr</span>,<span class="fl">2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">#Analicemos si estamos en lo correcto</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">preci_dmin</span>,<span class="fl">10</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    d1440    Tr    p</span></span>
+<span><span class="co">#&gt; 1   82.8 46.00 0.98</span></span>
+<span><span class="co">#&gt; 2   70.4 23.00 0.96</span></span>
+<span><span class="co">#&gt; 3   67.2 15.33 0.93</span></span>
+<span><span class="co">#&gt; 4   57.6 11.50 0.91</span></span>
+<span><span class="co">#&gt; 5   57.6  9.20 0.89</span></span>
+<span><span class="co">#&gt; 6   54.7  7.67 0.87</span></span>
+<span><span class="co">#&gt; 7   50.8  6.57 0.85</span></span>
+<span><span class="co">#&gt; 8   50.4  5.75 0.83</span></span>
+<span><span class="co">#&gt; 9   48.3  5.11 0.80</span></span>
+<span><span class="co">#&gt; 10  48.0  4.60 0.78</span></span></code></pre></div>
+<p>Una vez que tenemos que hemos asociado la precipitación a una porbabilidad procederemos a ajustar, la función que ocuparemos en <code>R</code> realiza todo el proceso de ajuste en un paso pero es importante que sepas que hace la función detrás de tus ojos.</p>
+<p>Para recordar: Ajustar datos a una función de distribución consiste en encontrar el modelo probabilístico que mejor representa el comportamiento estadístico de un conjunto de observaciones. En otras palabras, buscamos una distribución teórica (como Normal, Log-Normal, Gumbel, etc.) cuyos parámetros permitan describir la variabilidad de los datos observados y realizar inferencias, como la estimación de eventos extremos o el cálculo de probabilidades.</p>
+<p>El ajuste permite transformar datos empíricos en un modelo matemático generalizable, que facilita la predicción</p>
+<div class="figure" style="text-align: center">
+<img src="imagen/Ajuste.png" alt="Pasos para ajustar a una distribución Gumble" width="75%"><p class="caption">
+(#fig:Diagrama de Flujo)Pasos para ajustar a una distribución Gumble
+</p>
+</div>
+<p>La función para realizar el ajuste se llama <code><a href="https://rdrr.io/pkg/fitdistrplus/man/fitdist.html">fitdist()</a></code> y pertenece al paquete <em>fitdistrplus</em>, y trabaja en conjunto con el paquete <strong>texmex</strong>, para obtener el ajuste son necesarias cuatro variables, la primera los valores a ajustar, en este caso los valores de precipitación máxima con duración de 1440 minutos, el segundo el nombre de la distribución a ajustar, el tercero el media y finalmente la desviación estadar. Es importante mencionar que distribución a distribución puede cambiar un poco la menra de ingresar los datos por lo que les dejo el link del <a href="https://cran.r-project.org/web/packages/fitdistrplus/fitdistrplus.pdf">manual</a>de fitdistrplus</p>
+<div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">G</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/fitdistrplus/man/fitdist.html">fitdist</a></span><span class="op">(</span><span class="va">preci_dmin</span><span class="op">$</span><span class="va">d1440</span>, <span class="st">"gumbel"</span>, </span>
+<span>                         start<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html">list</a></span><span class="op">(</span>mu<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">preci_dmin</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span>, sigma<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">preci_dmin</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">G</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="03-pruebas_bondad_files/figure-html/unnamed-chunk-5-1.png" width="672"></div>
+</div>
+<div id="pruebas-de-bondad" class="section level2" number="3.7">
+<h2>
+<span class="header-section-number">3.7</span> Pruebas de bondad<a class="anchor" aria-label="anchor" href="#pruebas-de-bondad"><i class="fas fa-link"></i></a>
+</h2>
+<p><strong>Las pruebas de bondad de ajuste</strong> son herramientas estadísticas que permiten evaluar si un conjunto de datos observados puede considerarse proveniente de una distribución de probabilidad teórica específica. se plantea una hipótesis nula (Ho), que establece que los datos siguen la distribución propuesta.</p>
+<p>El procedimiento consiste en comparar la discrepancia entre la distribución empírica (la que proviene directamente de los datos) y la distribución teórica ajustada. Si esa discrepancia es pequeña y no significativa estadísticamente, se acepta Ho.</p>
+<p>Por lo tanto evaluar la validez de los de los modelos de distribución ajustados a los datos es fundamental. En <code>R</code> se emplea con frecuencia el paquete fitdistrplus, que provee herramientas robustas para el ajuste y evaluación de distribuciones de probabilidad. Dentro de este paquete, la función <code><a href="https://rdrr.io/pkg/fitdistrplus/man/gofstat.html">gofstat()</a></code> permite obtener resultados de las pruebas de bondad de ajuste. Esta función trabaja a <strong>partir de un objeto previamente ajustado</strong> (por ejemplo, con fitdist, que fue el paso anterior), y calcula de forma automática estadísticos como Kolmogorov–Smirnov, Anderson–Darling, entre otros.</p>
+<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">PB_G</span><span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/fitdistrplus/man/gofstat.html">gofstat</a></span><span class="op">(</span><span class="va">G</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co">#Impresión de resultados de prueba de Kolmogorov–Smirnov</span></span>
+<span><span class="va">PB_G</span><span class="op">$</span><span class="va">ks</span></span>
+<span><span class="co">#&gt; 1-mle-gumbel </span></span>
+<span><span class="co">#&gt;    0.1639417</span></span></code></pre></div>
+<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co">#Impresion de resumen de resultados completos </span></span>
+<span><span class="fu"><a href="https://rdrr.io/pkg/fitdistrplus/man/gofstat.html">gofstat</a></span><span class="op">(</span><span class="va">G</span>,fitnames <span class="op">=</span> <span class="st">"Gumbel"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Goodness-of-fit statistics</span></span>
+<span><span class="co">#&gt;                                 Gumbel</span></span>
+<span><span class="co">#&gt; Kolmogorov-Smirnov statistic 0.1639417</span></span>
+<span><span class="co">#&gt; Cramer-von Mises statistic   0.1485403</span></span>
+<span><span class="co">#&gt; Anderson-Darling statistic   0.7839431</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Goodness-of-fit criteria</span></span>
+<span><span class="co">#&gt;                                  Gumbel</span></span>
+<span><span class="co">#&gt; Akaike's Information Criterion 338.5845</span></span>
+<span><span class="co">#&gt; Bayesian Information Criterion 342.1978</span></span></code></pre></div>
+</div>
+<div id="cálculo-de-valores-asociados-a-periodos-de-retorno" class="section level2" number="3.8">
+<h2>
+<span class="header-section-number">3.8</span> Cálculo de valores asociados a periodos de retorno<a class="anchor" aria-label="anchor" href="#c%C3%A1lculo-de-valores-asociados-a-periodos-de-retorno"><i class="fas fa-link"></i></a>
+</h2>
+<p>Muy bien, una vez ajustado el modelo y verificada su validez estadística, el siguiente paso consiste en estimar los valores de la variable de interés asociados a distintos periodos de retorno. Para ello, se emplea la función de distribución ajustada, la cual permite calcular cuantiles que representan la magnitud esperada del fenómeno con una determinada probabilidad de excedencia</p>
+<div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">preci_dmin</span><span class="op">$</span><span class="va">pc</span><span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/texmex/man/dgumbel.html">qgumbel</a></span><span class="op">(</span><span class="va">preci_dmin</span><span class="op">$</span><span class="va">p</span>,mu <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">preci_dmin</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span>,sigma <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/sd.html">sd</a></span><span class="op">(</span><span class="va">preci_dmin</span><span class="op">$</span><span class="va">d1440</span><span class="op">)</span><span class="op">)</span>,<span class="fl">2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html">head</a></span><span class="op">(</span><span class="va">preci_dmin</span>,<span class="fl">10</span><span class="op">)</span></span>
+<span><span class="co">#&gt;    d1440    Tr    p    pc</span></span>
+<span><span class="co">#&gt; 1   82.8 46.00 0.98 87.19</span></span>
+<span><span class="co">#&gt; 2   70.4 23.00 0.96 79.01</span></span>
+<span><span class="co">#&gt; 3   67.2 15.33 0.93 72.31</span></span>
+<span><span class="co">#&gt; 4   57.6 11.50 0.91 69.26</span></span>
+<span><span class="co">#&gt; 5   57.6  9.20 0.89 66.80</span></span>
+<span><span class="co">#&gt; 6   54.7  7.67 0.87 64.72</span></span>
+<span><span class="co">#&gt; 7   50.8  6.57 0.85 62.92</span></span>
+<span><span class="co">#&gt; 8   50.4  5.75 0.83 61.33</span></span>
+<span><span class="co">#&gt; 9   48.3  5.11 0.80 59.23</span></span>
+<span><span class="co">#&gt; 10  48.0  4.60 0.78 57.98</span></span></code></pre></div>
+<p>Finalmente, se elaborará un gráfico comparativo entre los valores observados y los estimados en función del periodo de retorno. Para ello se empleará el paquete <strong>ggplot2</strong>, donde el eje X representará el periodo de retorno y el eje Y la precipitación máxima con una duración de 1440 minutos; los valores observados se representarán mediante puntos, mientras que los valores ajustados se mostrarán mediante una línea.</p>
+<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">preci_dmin</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">Tr</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_point.html">geom_point</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">d1440</span>, colour <span class="op">=</span> <span class="st">"Observados"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html">geom_line</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>y <span class="op">=</span> <span class="va">pc</span>, colour <span class="op">=</span> <span class="st">"Calculados"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_manual.html">scale_colour_manual</a></span><span class="op">(</span>values <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"Observados"</span> <span class="op">=</span> <span class="st">"#22577a"</span>, <span class="st">"Calculados"</span> <span class="op">=</span> <span class="st">"#57cc99"</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">xlab</a></span><span class="op">(</span><span class="st">"Periodo de retorno"</span><span class="op">)</span> <span class="op">+</span> </span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">ylab</a></span><span class="op">(</span><span class="st">"Precipitación"</span><span class="op">)</span></span></code></pre></div>
+<div class="inline-figure"><img src="03-pruebas_bondad_files/figure-html/unnamed-chunk-9-1.png" width="672"></div>
+</div>
+<div id="trabajo-autónomo-1" class="section level2" number="3.9">
+<h2>
+<span class="header-section-number">3.9</span> 📝 TRABAJO AUTÓNOMO<a class="anchor" aria-label="anchor" href="#trabajo-aut%C3%B3nomo-1"><i class="fas fa-link"></i></a>
+</h2>
+<p>En esta prueba práctica se determinará la distribución de probabilidad con mejor ajuste para una serie de datos de precipitación máxima a través de pruebas de bondad. El taller se entregará de manera individual y se utilizarán el archivo <strong>Datos_Taller_EPMAPS_RUMIPAMBA</strong>, que se encuentra en la carpeta Documentos de repositorio de Github, obteniendo los siguientes resultados:</p>
+<p><strong>Parte 1: Obtención de Resultados</strong></p>
+<ol style="list-style-type: decimal">
+<li>A partir de las series de datos de precipitación máxima, se deberá calcular para 5, 30 y 1440 min de precipitación lo siguiente: Periodo de retorno, probabilidad de no ocurrencia y precipitación calculada. Para esto se deberá usar las funciones de distribución de Gumbel, Normal y Lognormal (20%)</li>
+<li>Gráficos de comparación de densidad (denscomp) y de cuantiles (qqcomp) para las tres distribuciones y cada duración. Escriba un pequeño comentario respecto a lo visualizado en los gráficos (10%)</li>
+</ol>
+<p><strong>Parte 2: Análisis</strong></p>
+<ol style="list-style-type: decimal">
+<li>Aplique la prueba de Kolmogorov-Smirnov (K-S) para cada duración y distribución y determine para cada duración cuál de las distribuciones de probabilidad tiene un mejor ajuste. Justifique su respuesta, incluir en la justificación si el análisis visual de los gráficos está acorde a la prueba de bondad aceptada (40%)</li>
+</ol>
+<p><strong>Parte 3: Aplicación Simple</strong></p>
+<ol style="list-style-type: decimal">
+<li>¿Cuáles la probabilidad de que en un año cualquiera la precipitación con duración de 5 minutos sea igual o mayor a 8 mm? (De una respuesta por cada distribución de probabilidad) (15%)</li>
+<li>Para un periodo de retorno de 50 años ¿Cuál será la precipitación máxima anual de duración 5 min? (15%)</li>
+</ol>
+<p>El taller deberá ser entregado el día y hora acordada en formato pdf, a través del aula virtual.</p>
+
+</div>
+</div>
+
+
+
+  <div class="chapter-nav">
+<div class="prev"><a href="introducci%C3%B3n-a-las-distribuciones-de-probabilidad-en-r.html"><span class="header-section-number">2</span> Introducción a las distribuciones de probabilidad en R</a></div>
+<div class="next"><a href="curvas-de-intensidad-duraci%C3%B3n-y-frecuencia.html"><span class="header-section-number">4</span> Curvas de Intensidad, Duración y Frecuencia</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#ajuste-de-distribuciones-y-pruebas-de-bondad"><span class="header-section-number">3</span> Ajuste de distribuciones y pruebas de Bondad</a></li>
+<li><a class="nav-link" href="#objetivo-de-la-pr%C3%A1ctica-2"><span class="header-section-number">3.1</span> Objetivo de la práctica</a></li>
+<li><a class="nav-link" href="#resultados-de-la-pr%C3%A1ctica-2"><span class="header-section-number">3.2</span> Resultados de la práctica</a></li>
+<li><a class="nav-link" href="#instalaci%C3%B3n-de-las-librer%C3%ADas-necesarias-2"><span class="header-section-number">3.3</span> Instalación de las librerías necesarias</a></li>
+<li><a class="nav-link" href="#que-datos-usaremos-en-la-clase-2"><span class="header-section-number">3.4</span> ¿Que datos usaremos en la clase?</a></li>
+<li><a class="nav-link" href="#empecemos-2"><span class="header-section-number">3.5</span> Empecemos</a></li>
+<li><a class="nav-link" href="#ajuste-a-distribuci%C3%B3n-te%C3%B3rica"><span class="header-section-number">3.6</span> Ajuste a distribución teórica</a></li>
+<li><a class="nav-link" href="#pruebas-de-bondad"><span class="header-section-number">3.7</span> Pruebas de bondad</a></li>
+<li><a class="nav-link" href="#c%C3%A1lculo-de-valores-asociados-a-periodos-de-retorno"><span class="header-section-number">3.8</span> Cálculo de valores asociados a periodos de retorno</a></li>
+<li><a class="nav-link" href="#trabajo-aut%C3%B3nomo-1"><span class="header-section-number">3.9</span> 📝 TRABAJO AUTÓNOMO</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/curso-aprendiendoR/curso-R.git/blob/master/03-pruebas_bondad.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/curso-aprendiendoR/curso-R.git/edit/master/03-pruebas_bondad.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>Hidrología Aplicada</strong>" was written by Paola Guerrero. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script><script type="text/x-mathjax-config">const popovers = document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');
+for (let popover of popovers) {
+  const div = document.createElement('div');
+  div.setAttribute('style', 'position: absolute; top: 0, left:0; width:0, height:0, overflow: hidden; visibility: hidden;');
+  div.innerHTML = popover.getAttribute('data-content');
+
+  var has_math = div.querySelector("span.math");
+  if (has_math) {
+    document.body.appendChild(div);
+    MathJax.Hub.Queue(["Typeset", MathJax.Hub, div]);
+    MathJax.Hub.Queue(function() {
+      popover.setAttribute('data-content', div.innerHTML);
+      document.body.removeChild(div);
+    })
+  }
+}
+</script>
+</body>
+</html>
