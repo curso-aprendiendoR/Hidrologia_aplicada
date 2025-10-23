@@ -145,7 +145,7 @@ En esta prueba práctica se determinará la distribución de probabilidad con me
 
 **Parte 1: Obtención de Resultados**
 
-1. A partir de las series de datos de precipitación máxima, se deberá calcular para 5, 30 y 1440 min de precipitación lo siguiente: Periodo de retorno, probabilidad de no ocurrencia y precipitación calculada. Para esto se deberá usar las funciones de distribución de Gumbel, Normal y Lognormal (20%)
+1. A partir de las series de datos de precipitación máxima, se deberá calcular para 30, 60 y 1440 min de precipitación lo siguiente: Periodo de retorno, probabilidad de no ocurrencia y precipitación calculada. Para esto se deberá usar las funciones de distribución de Gumbel, Normal y Lognormal (20%)
 2. Gráficos de comparación de densidad (denscomp) y de cuantiles (qqcomp) para las tres distribuciones y cada duración. Escriba un pequeño comentario respecto a lo visualizado en los gráficos (10%)
 
 **Parte 2: Análisis**
